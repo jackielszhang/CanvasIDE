@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #111827;
+  background-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+}
+
+/* ── ReactFlow overrides ── */
+.react-flow__renderer {
+  background-color: #FAFAFA;
+}
+
+.react-flow__node {
+  padding: 0 !important;
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Remove default node selection border so our custom ones show */
+.react-flow__node.selected > div {
+  outline: none;
+}
+
+.react-flow__edge-path {
+  stroke: #9CA3AF;
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #3B82F6;
+}
+
+/* Handles */
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: #9CA3AF !important;
+  border: 2px solid #fff !important;
+  transition: background 0.15s;
+}
+
+.react-flow__handle:hover,
+.react-flow__handle-connecting {
+  background: #3B82F6 !important;
+}
+
+/* MiniMap */
+.react-flow__minimap {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+/* Controls */
+.react-flow__controls {
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.react-flow__controls-button {
+  border-bottom: 1px solid #E5E7EB !important;
+  background: white !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #F3F4F6 !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+/* TipTap editor */
+.tiptap {
+  outline: none;
+  min-height: 100%;
+  cursor: text;
+}
+
+.tiptap p {
+  margin: 0 0 4px 0;
+}
+
+.tiptap p:last-child {
+  margin-bottom: 0;
+}
+
+.tiptap strong { font-weight: 600; }
+.tiptap em { font-style: italic; }
+
+.tiptap code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.875em;
+  background: #F3F4F6;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #374151;
+}
